@@ -16,8 +16,12 @@ export const typeLienInitial = parametresLien.get('type')
 /** Message d'erreur éventuel du lien (ex. lien expiré) */
 export const erreurLienInitial = parametresLien.get('error_description')
 
+/** Schéma de la base : « public » (projet d'origine) ou « agenda » (projet du site crf-perfection-site). */
+export const SCHEMA = import.meta.env.VITE_SUPABASE_SCHEMA || 'public'
+
 export const supabase = configurationOk
   ? createClient(url, cle, {
+      db: { schema: SCHEMA },
       auth: {
         persistSession: true,
         autoRefreshToken: true,

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { SCHEMA, supabase } from '../lib/supabase'
 import { chargerConversations } from '../lib/api'
 
 const ChatContext = createContext(null)
@@ -27,7 +27,7 @@ export function ChatProvider({ children }) {
     let minuterie
     const canal = supabase
       .channel('agenda-messages')
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, (charge) => {
+      .on('postgres_changes', { event: 'INSERT', schema: SCHEMA, table: 'messages' }, (charge) => {
         abonnes.current.forEach((f) => f(charge.new))
         clearTimeout(minuterie)
         minuterie = setTimeout(recharger, 300)
