@@ -125,6 +125,17 @@ agenda-crf-perfection/
 
 ## 3. Créer le projet Supabase
 
+> **Hébergement actuel (depuis le 09/12/2026)** : l'agenda est installé dans le projet Supabase du site,
+> **crf-perfection-site**, dans un schéma séparé `agenda` (aucun conflit avec les tables du site).
+> - Structure : `supabase/site/01_structure_agenda.sql` (généré par `scripts/generer-structure-site.py` à partir des migrations).
+> - Fonctions Edge : `supabase/site/functions/` (versions qui utilisent le schéma `agenda`).
+> - Schéma `agenda` ajouté dans **Data API › Exposed schemas** ; Vercel : `VITE_SUPABASE_SCHEMA=agenda`.
+> - Un compte du site n'obtient un profil agenda que s'il est invité depuis l'agenda (marque `agenda` côté serveur).
+> - `contact@crfperfection.pro` est le même compte que la page admin du site (même mot de passe).
+> - L'ancien projet dédié a été vidé de ses tâches automatiques ; les données et fichiers y restent en archive.
+>
+> Les étapes ci-dessous décrivent l'installation dans un projet **dédié** (schéma `public`).
+
 1. Créez un compte sur <https://supabase.com>, puis **New project**.
    - Nom : `agenda-crf-perfection`
    - Région : **West EU (Paris)** ou **Central EU (Frankfurt)**, les plus proches de l'Afrique de l'Ouest
@@ -189,7 +200,10 @@ Récupérez les valeurs dans **Project Settings**, puis **API** (ou **Data API**
 |---|---|
 | `VITE_SUPABASE_URL` | Project URL, par ex. `https://abcdefghijkl.supabase.co` |
 | `VITE_SUPABASE_ANON_KEY` | Clé **anon / publishable** (publique) |
+| `VITE_SUPABASE_SCHEMA` | `agenda` en production (projet du site), `public` pour un projet dédié |
 | `VITE_NOTIFICATIONS_ACTIVES` | `false` (voir §11) |
+
+> Dans Vercel, ces variables `VITE_…` sont publiques par nature : choisissez le type **Config** (et non **Secret**), sinon Vercel refuse l'enregistrement.
 
 > ⚠️ Ne mettez **jamais** la clé `service_role` / `secret` dans `.env` ni dans Vercel : elle donne tous les droits sur la base de données.
 
