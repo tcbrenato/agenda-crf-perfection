@@ -1,10 +1,14 @@
 import { IconeCourrier, IconeGlobe, IconeGrille, IconeGroupe, IconeLienExterne } from './Icones'
 import { applicationsVisibles } from '../lib/applications'
 
+const dansLePortail = typeof window !== 'undefined' && window.self !== window.top
+
 const ICONES = { portail: IconeGrille, courrier: IconeCourrier, admin: IconeGroupe, site: IconeGlobe }
 
 // variante « laterale » : barre latérale ordinateur ; « liste » : page Mon compte
 export default function LiensApplications({ admin, variante = 'liste' }) {
+  // Affiché dans le portail CRF (logiciel unique) : le menu du portail donne déjà accès aux autres espaces
+  if (dansLePortail) return null
   const apps = applicationsVisibles(admin)
   if (variante === 'laterale') {
     return (
