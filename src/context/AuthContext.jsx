@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { supabase, typeLienInitial } from '../lib/supabase'
+import { supabase, typeLienInitial, connexionDepuisPortail } from '../lib/supabase'
 import { chargerProfil } from '../lib/api'
 
 const AuthContext = createContext(null)
@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let actif = true
-    supabase.auth.getSession().then(async ({ data }) => {
+    connexionDepuisPortail().then(() => supabase.auth.getSession()).then(async ({ data }) => {
       if (!actif) return
       setSession(data.session)
       await lireProfil(data.session?.user)

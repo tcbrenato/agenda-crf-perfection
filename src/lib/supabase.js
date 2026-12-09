@@ -16,6 +16,14 @@ export const typeLienInitial = parametresLien.get('type')
 /** Message d'erreur éventuel du lien (ex. lien expiré) */
 export const erreurLienInitial = parametresLien.get('error_description')
 
+// Connexion unique depuis le portail CRF (crfperfection.pro/espace) : #sso=<jeton à usage unique>.
+// On retire le jeton de l'adresse tout de suite (historique, partage d'écran).
+const jetonPortail = parametresLien.get('sso')
+if (jetonPortail && typeof window !== 'undefined') {
+  window.history.replaceState(null, '', window.location.pathname + window.location.search)
+}
+let connexionPortail = null
+
 /** Schéma de la base : « public » (projet d'origine) ou « agenda » (projet du site crf-perfection-site). */
 export const SCHEMA = import.meta.env.VITE_SUPABASE_SCHEMA || 'public'
 
@@ -31,3 +39,14 @@ export const supabase = configurationOk
       }
     })
   : null
+
+/** Ouvre la session transmise par le portail (une seule fois, même si appelée plusieurs fois). */
+export function connexionDepuisPortail() {
+  if (!jetonPortail || !supabase) return Promise.resolve()
+  if (!connexionPortail) {
+    connexionPortail = supabase.auth
+      .verifyOtp({ token_hash: jetonPortail, type: 'magiclink' })
+      .catch(() => {})
+  }
+  return connexionPortail
+}

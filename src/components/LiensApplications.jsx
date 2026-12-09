@@ -1,7 +1,7 @@
-import { IconeCourrier, IconeGlobe, IconeGroupe, IconeLienExterne } from './Icones'
+import { IconeCourrier, IconeGlobe, IconeGrille, IconeGroupe, IconeLienExterne } from './Icones'
 import { applicationsVisibles } from '../lib/applications'
 
-const ICONES = { courrier: IconeCourrier, admin: IconeGroupe, site: IconeGlobe }
+const ICONES = { portail: IconeGrille, courrier: IconeCourrier, admin: IconeGroupe, site: IconeGlobe }
 
 // variante « laterale » : barre latérale ordinateur ; « liste » : page Mon compte
 export default function LiensApplications({ admin, variante = 'liste' }) {
