@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import LiensApplications from '../components/LiensApplications'
 import FeuilleBas from '../components/FeuilleBas'
 import { IconeGroupe, IconeDossier, IconeStats, IconeCle, IconeSortie, IconeSuivant, IconeInstaller, IconeHorloge } from '../components/Icones'
 import { useAuth } from '../context/AuthContext'
@@ -154,6 +155,8 @@ export default function MonCompte() {
           </nav>
         </>
       )}
+
+      <LiensApplications admin={estAdmin(profil)} />
 
       <h2 className="titre-section">Application</h2>
       <div className="carte liste-reglages" style={{ padding: '0 14px' }}>

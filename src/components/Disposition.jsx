@@ -4,6 +4,7 @@ import AjoutRapide from './AjoutRapide'
 import Notifications from './Notifications'
 import { IconeAccueil, IconeCalendrier, IconeCompte, IconeDossier, IconeGroupe, IconeMessage, IconePlus, IconeStats, IconeTaches, IconeVideo } from './Icones'
 import Avatar from './Avatar'
+import LiensApplications from './LiensApplications'
 import { useChat } from '../context/ChatContext'
 import { useAuth } from '../context/AuthContext'
 import { useDonnees } from '../context/DonneesContext'
@@ -91,6 +92,7 @@ export default function Disposition() {
               <IconeGroupe /> Administration
             </NavLink>
           )}
+          <LiensApplications admin={admin} variante="laterale" />
         </nav>
 
         <NavLink to="/compte" className="barre-laterale__profil">

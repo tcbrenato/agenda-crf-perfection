@@ -875,6 +875,10 @@ button.statut::after { content: '▾'; font-size: 0.7rem; opacity: 0.7; margin-l
     position: static; margin-left: auto; min-width: 22px; height: 20px; line-height: 20px; border-radius: 10px;
     background: var(--rouge); color: #fff; font-size: 0.75rem; font-weight: 700; text-align: center; padding: 0 6px;
   }
+  .barre-laterale__apps { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--bordure); }
+  .barre-laterale__intertitre { font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texte-pale); padding: 0 12px 4px; }
+  .barre-laterale__apps .lien-lateral { font-size: 0.875rem; }
+  .lien-lateral .lien-lateral__externe { width: 14px; height: 14px; margin-left: auto; opacity: .55; }
   .barre-laterale__profil {
     margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px;
     text-decoration: none; border: 1px solid var(--bordure);
