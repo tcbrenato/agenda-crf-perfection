@@ -193,8 +193,10 @@ language plpgsql security definer
 set search_path = ''
 as $$
 begin
-  if coalesce(new.raw_user_meta_data ->> 'agenda', '') <> 'true' then
-    return new; -- compte du site (admin, secrétariat…) : pas de profil dans l'agenda
+  -- Seuls les comptes marqués « agenda » PAR LE SERVEUR (raw_app_meta_data, que l'utilisateur
+  -- ne peut pas modifier) reçoivent un profil. Les comptes du site n'en reçoivent pas.
+  if coalesce(new.raw_app_meta_data ->> 'agenda', '') <> 'true' then
+    return new;
   end if;
   insert into agenda.profils (id, email, nom_complet)
   values (

@@ -30,14 +30,15 @@ begin;
 create temp table _comptes (ancien uuid, email text, nouveau uuid) on commit drop;
 """]
 for c in comptes:
-    meta = dict(c.get('raw_user_meta_data') or {}); meta['agenda'] = True
+    meta = dict(c.get('raw_user_meta_data') or {}); meta.pop('agenda', None)
+    app = dict(c.get('raw_app_meta_data') or {"provider": "email", "providers": ["email"]}); app['agenda'] = True
     out.append(f"""insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, invited_at,
   created_at, updated_at, last_sign_in_at, raw_app_meta_data, raw_user_meta_data, banned_until,
   confirmation_token, recovery_token, email_change_token_new, email_change, email_change_token_current,
   phone_change, phone_change_token, reauthentication_token)
 select '00000000-0000-0000-0000-000000000000', {lit(c['id'])}, 'authenticated', 'authenticated', {lit(c['email'])},
   {lit(c['encrypted_password'])}, {lit(c['email_confirmed_at'])}, {lit(c['invited_at'])}, {lit(c['created_at'])}, now(),
-  {lit(c['last_sign_in_at'])}, {lit(json.dumps(c.get('raw_app_meta_data') or {"provider": "email", "providers": ["email"]}))}::jsonb,
+  {lit(c['last_sign_in_at'])}, {lit(json.dumps(app))}::jsonb,
   {lit(json.dumps(meta, ensure_ascii=False))}::jsonb, {lit(c['banned_until'])}, '', '', '', '', '', '', '', ''
 where not exists (select 1 from auth.users where lower(email) = lower({lit(c['email'])}));
 insert into auth.identities (provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)

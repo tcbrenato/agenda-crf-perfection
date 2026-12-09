@@ -72,7 +72,7 @@ Deno.serve(async (req) => {
         if (!nom) return reponseJson({ erreur: 'Le nom complet est obligatoire' }, 400)
 
         const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
-          data: { nom_complet: nom, agenda: true },
+          data: { nom_complet: nom },
           redirectTo: corps.redirectTo || undefined
         })
         if (error) {
@@ -82,14 +82,18 @@ Deno.serve(async (req) => {
           return reponseJson({ erreur: message }, 400)
         }
 
-        // Le profil est créé par le trigger ; on complète rôle et informations
-        const { error: erreurProfil } = await admin.from('profils').update({
+        // Compte marqué « agenda » côté serveur (app_metadata : l'utilisateur ne peut pas le modifier)
+        await admin.auth.admin.updateUserById(data.user.id, { app_metadata: { agenda: true } })
+        // Profil de l'agenda créé ici (et non par un déclencheur), avec rôle et informations
+        const { error: erreurProfil } = await admin.from('profils').upsert({
+          id: data.user.id,
+          email,
           nom_complet: nom,
           role,
           poste: corps.poste?.trim() || null,
           telephone: corps.telephone?.trim() || null,
           actif: true
-        }).eq('id', data.user.id)
+        })
         if (erreurProfil) return reponseJson({ erreur: erreurProfil.message }, 400)
 
         return reponseJson({ ok: true, profil_id: data.user.id })

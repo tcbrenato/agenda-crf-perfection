@@ -44,14 +44,16 @@ for f in sorted((racine / 'supabase/migrations').glob('00*.sql')):
 script = ''.join(morceaux)
 
 # Profil créé automatiquement UNIQUEMENT pour les comptes de l'agenda
-# (invités depuis l'agenda : métadonnée agenda = true) — les comptes du site ne sont pas concernés.
+# (marque posée par le serveur dans raw_app_meta_data) — les comptes du site ne sont pas concernés.
 ancien = """as $$
 begin
   insert into agenda.profils (id, email, nom_complet)"""
 nouveau = """as $$
 begin
-  if coalesce(new.raw_user_meta_data ->> 'agenda', '') <> 'true' then
-    return new; -- compte du site (admin, secrétariat…) : pas de profil dans l'agenda
+  -- Seuls les comptes marqués « agenda » PAR LE SERVEUR (raw_app_meta_data, que l'utilisateur
+  -- ne peut pas modifier) reçoivent un profil. Les comptes du site n'en reçoivent pas.
+  if coalesce(new.raw_app_meta_data ->> 'agenda', '') <> 'true' then
+    return new;
   end if;
   insert into agenda.profils (id, email, nom_complet)"""
 assert ancien in script, 'fonction de création de profil introuvable'

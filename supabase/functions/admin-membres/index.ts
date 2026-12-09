@@ -71,7 +71,7 @@ Deno.serve(async (req) => {
         if (!nom) return reponseJson({ erreur: 'Le nom complet est obligatoire' }, 400)
 
         const { data, error } = await admin.auth.admin.inviteUserByEmail(email, {
-          data: { nom_complet: nom, agenda: true },
+          data: { nom_complet: nom },
           redirectTo: corps.redirectTo || undefined
         })
         if (error) {
